@@ -4,7 +4,7 @@ import Navbar from "./components/navbar/Navbar";
 import Home from "./pages/home/Home"
 import ListaCategorias from "./components/categoria/listacategorias/ListaCategorias";
 import FormCategoria from "./components/categoria/formcategoria/FormCategoria";
-import DeletarCategoria from "./components/categoria/cardcategoria/deletarcategoria/DeletarCategoria";
+import DeletarCategoria from "./components/categoria/deletarcategoria/DeletarCategoria";
 
 function App() {
   return (
