@@ -12,13 +12,14 @@ function CardCategoria({categoria}: CardCategoriaProps) {
             <p className='p-8 text-3xl bg-slate-200 h-full'>{categoria.nomeCategoria}</p>
 
             <div className="flex">
-                <Link to=''
+                <Link to={`/editarcategoria/${categoria.id}`}
                     className='w-full text-slate-100 bg-[#387f6a] hover:bg-[#255245]
                     flex items-center justify-center py-2'>
                     <button>Editar</button>
                 </Link>
 
-                <Link to='' className='text-slate-100 bg-red-400 hover:bg-red-700 w-full 
+                <Link to={`/deletarcategoria/${categoria.id}`}  
+                className='text-slate-100 bg-red-400 hover:bg-red-700 w-full 
                     flex items-center justify-center'>
                     <button>Deletar</button>
                 </Link>
