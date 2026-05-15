@@ -1,13 +1,63 @@
+import { useNavigate } from "react-router-dom";
 import CardCategoria from "../cardcategoria/CardCategoria";
+import { useEffect, useState } from "react";
+import type Categoria from "../../../models/Categoria";
+import { buscar } from "../../../services/Service";
+import { SyncLoader } from "react-spinners";
+
 
 function ListaCategorias() {
+
+    const navigate = useNavigate();
+
+    const [isLoading, setIsLoading] = useState<boolean>(false)
+
+    const [categorias, setCategorias] = useState<Categoria[]>([])
+
+    useEffect(() => {
+        buscarCategorias()
+    }, [categorias.length])
+
+    async function buscarCategorias() {
+
+        try {
+            setIsLoading(true)
+
+            await buscar('/categorias', setCategorias)
+        } catch (error: any) {
+            alert("Erro ao carregar dados. Tente novamente.");
+        } finally {
+            setIsLoading(false);
+        }
+
+    }
+
     return (
         <>
-        <div className="flex justify-center w-full my-4 px-8">
+            {isLoading && (
+                <div className="flex justify-center w-full my-8">
+                    <SyncLoader
+                        color="#387f6a"
+                        size={32}
+                    />
+                </div>
+            )}
+            <div className="flex justify-center w-full my-4 px-8">
                 <div className="container flex flex-col">
+
+                    {(!isLoading && categorias.length === 0) && (
+                        <span className="text-3xl text-center my-8">
+                            Nenhum Tema foi encontrado!
+                        </span>
+                    )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 
                         lg:grid-cols-3 gap-8">
-                        <CardCategoria />
+                        {
+                            categorias.map((categoria) => (
+                                <CardCategoria key={categoria.id} categoria={categoria} />
+                            ))
+                        }
                     </div>
                 </div>
             </div>

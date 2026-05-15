@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom'
+import type Categoria from '../../../models/Categoria'
 
-function CardCategoria() {
+
+interface CardCategoriaProps{
+    categoria: Categoria
+}
+function CardCategoria({categoria}: CardCategoriaProps) {
     return (
         <div className='border flex flex-col rounded-2xl overflow-hidden justify-between'>
             <header className='py-2 px-8 bg-[#387f6a] text-white font-bold text-2xl'>Categoria</header>
-            <p className='p-8 text-3xl bg-slate-200 h-full'>Nome da Categoria</p>
+            <p className='p-8 text-3xl bg-slate-200 h-full'>{categoria.nomeCategoria}</p>
 
             <div className="flex">
                 <Link to=''
